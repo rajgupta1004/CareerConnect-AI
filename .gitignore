@@ -1,0 +1,24 @@
+# Environment files
+Backend.env
+.env
+*.env
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3
+
+# Node / React
+Frontend/node_modules/
+node_modules/
+build/
+dist/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
