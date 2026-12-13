@@ -9,5 +9,5 @@ Pillow==10.4.0
 djangorestframework==3.13.1
 django-cors-headers
 django_extensions==3.2.3
-gunicorn==20.1.0
+gunicorn==23.0.0
 python-dotenv
