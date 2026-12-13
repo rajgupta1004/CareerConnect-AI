@@ -1,7 +1,7 @@
 import API_BASE_URL from "../../config";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiBriefcase, FiUser, FiMail, FiSearch, FiChevronDown } from "react-icons/fi";
+import { FiBriefcase, FiUser, FiMail, FiSearch } from "react-icons/fi";
 
 export default function JobList() {
   const [jobs, setJobs] = useState([]);

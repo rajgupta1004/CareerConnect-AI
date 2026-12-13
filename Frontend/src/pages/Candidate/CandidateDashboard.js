@@ -1,8 +1,7 @@
 import API_BASE_URL from "../../config";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiBriefcase, FiUser, FiMail } from "react-icons/fi";
-import Cookies from "js-cookie";
+import { FiBriefcase } from "react-icons/fi"; import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 
 export default function CandidateDashboard() {

@@ -23,16 +23,6 @@ export default function Register() {
     "mail.com"
   ];
 
-  // List of accepted organization domains (example)
-  const acceptedDomains = [
-    "snsce.ac.in",    // College domain
-    "microsoft.com",   // Company domain
-    "adobe.com",      // Company domain
-    "wipro.com",      // Company domain
-    "tcs.com",        // Company domain
-    "infosys.com"     // Company domain
-  ];
-
   // Email validation function
   const isValidEmail = (email) => {
     if (!email) return { isValid: true, message: "" }; // Don't show error for empty field
@@ -40,9 +30,9 @@ export default function Register() {
     // Basic email format validation
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(email)) {
-      return { 
-        isValid: false, 
-        message: "Please enter a valid email address" 
+      return {
+        isValid: false,
+        message: "Please enter a valid email address"
       };
     }
 
@@ -74,7 +64,7 @@ export default function Register() {
     // firstname.department.year@domain
     const localPart = email.split("@")[0];
     const validLocalPartPattern = /^[a-zA-Z]+[.][a-zA-Z0-9._-]+$/;
-    
+
     if (!validLocalPartPattern.test(localPart)) {
       return {
         isValid: false,
@@ -166,7 +156,7 @@ export default function Register() {
             <p className="text-red-500 text-sm mt-1">{emailError}</p>
           )}
           <p className="text-gray-500 text-xs mt-1">
-            Use your organization email (e.g., JD@company.com, 
+            Use your organization email (e.g., JD@company.com,
             )
           </p>
         </div>
