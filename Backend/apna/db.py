@@ -14,6 +14,6 @@ JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "apna")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
 # connect=False defers socket/DNS resolution until first actual DB operation
-client = MongoClient(MONGODB_URI, connect=False) if MONGODB_URI else None
+client = MongoClient(MONGODB_URI, connect=False, serverSelectionTimeoutMS=10000) if MONGODB_URI else None
 db = client[MONGODB_DATABASE] if client is not None else None
 

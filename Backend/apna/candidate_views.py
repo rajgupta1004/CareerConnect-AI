@@ -27,31 +27,39 @@ def check_password(password, hashed):
 @csrf_exempt
 def candidate_register(request):
     if request.method == "POST":
-        data = json.loads(request.body)
-        existing_user = candidate_collection.find_one({"email": data["email"]})
-        if existing_user:
-            return JsonResponse({"message": "Email already registered"}, status=400)
-        
-        hashed_password = hash_password(data["password"])  
-        candidate_collection.insert_one({
-            "name": data["name"],
-            "email": data["email"],
-            "password": hashed_password,
-            "otp": None,
-            "otp_expiry": None
-        })
-        return JsonResponse({"message": "Candidate registered successfully"})
+        try:
+            data = json.loads(request.body)
+            existing_user = candidate_collection.find_one({"email": data["email"]})
+            if existing_user:
+                return JsonResponse({"message": "Email already registered"}, status=400)
+            
+            hashed_password = hash_password(data["password"])  
+            candidate_collection.insert_one({
+                "name": data["name"],
+                "email": data["email"],
+                "password": hashed_password,
+                "otp": None,
+                "otp_expiry": None
+            })
+            return JsonResponse({"message": "Candidate registered successfully"})
+        except Exception as e:
+            return JsonResponse({"message": "Internal Server Error", "error": str(e)}, status=500)
+    return JsonResponse({"message": "Invalid request method"}, status=405)
 
 @csrf_exempt
 def candidate_login(request):
     if request.method == "POST":
-        data = json.loads(request.body)
-        user = candidate_collection.find_one({"email": data["email"]})
-        if not user or not check_password(data["password"], user["password"]):
-            return JsonResponse({"message": "Invalid credentials"}, status=401)
+        try:
+            data = json.loads(request.body)
+            user = candidate_collection.find_one({"email": data["email"]})
+            if not user or not check_password(data["password"], user["password"]):
+                return JsonResponse({"message": "Invalid credentials"}, status=401)
 
-        token = jwt.encode({"email": user["email"], "exp": datetime.utcnow() + timedelta(hours=1)}, SECRET_KEY, algorithm="HS256")
-        return JsonResponse({"token": token})
+            token = jwt.encode({"email": user["email"], "exp": datetime.utcnow() + timedelta(hours=1)}, SECRET_KEY, algorithm="HS256")
+            return JsonResponse({"token": token})
+        except Exception as e:
+            return JsonResponse({"message": "Internal Server Error", "error": str(e)}, status=500)
+    return JsonResponse({"message": "Invalid request method"}, status=405)
 
 @csrf_exempt
 def candidate_forgot_password(request):

@@ -63,9 +63,9 @@ export default function CandidateRegister() {
       }
     } catch (error) {
       toast.error("Error registering candidate.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
