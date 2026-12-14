@@ -38,8 +38,14 @@ export default function Register() {
 
     const domain = email.split("@")[1].toLowerCase();
 
-    // Check if it's a public email domain
-    if (publicDomains.includes(domain)) {
+    // Optional dev/testing override via REACT_APP_HR_ALLOWED_DOMAINS (comma-separated)
+    const envAllowedDomains = (process.env.REACT_APP_HR_ALLOWED_DOMAINS || "")
+      .split(",")
+      .map((d) => d.trim().toLowerCase())
+      .filter(Boolean);
+
+    // Check if it's a public email domain (unless explicitly allowed via env)
+    if (publicDomains.includes(domain) && !envAllowedDomains.includes(domain)) {
       return {
         isValid: false,
         message: "Please use your organization email address instead of a personal email"
